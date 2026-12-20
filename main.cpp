@@ -10,7 +10,9 @@ struct Task {
     bool status;
 };
 
-void load_tasks(std::vector<Task>& list) {
+std::vector<Task> list;
+
+void load_tasks() {
     std::ifstream file("tasks.txt");
     std::string line;
 
@@ -32,7 +34,7 @@ void load_tasks(std::vector<Task>& list) {
     }
 }
 
-void print_tasks(std::vector<Task>& list) {
+void print_tasks() {
     for (Task task : list) {
         std::string status = "";
         if (task.status == 0) {
@@ -45,7 +47,7 @@ void print_tasks(std::vector<Task>& list) {
     }
 }
 
-void add_list(std::vector<Task>& list, std::string name, std::string due_date) {
+void add_list(std::string name, std::string due_date) {
     Task task;
     task.name = name;
     task.due_date = due_date;
@@ -53,7 +55,7 @@ void add_list(std::vector<Task>& list, std::string name, std::string due_date) {
     list.push_back(task);
 }
 
-void store_tasks(std::vector<Task>& list) {
+void store_tasks() {
     std::ofstream file("tasks.txt");
     for(Task task : list) {
         file << task.name << " " << task.due_date << " " << task.status << "\n";
@@ -61,12 +63,7 @@ void store_tasks(std::vector<Task>& list) {
     file.close();
 }
 
-int main (){
-    std::vector<Task> list;
-
-    load_tasks(list);
-    print_tasks(list);
-
+void commands() {
     std::string line;
     std::string command;
     std::string name;
@@ -77,20 +74,24 @@ int main (){
         std::getline(std::cin, line);
         std::stringstream ss(line);
         ss >> command >> name >> due_date >> status;
-        if(command == "add") {
-            add_list(list, name, due_date);
+            if(command == "add") {
+        add_list(name, due_date);
         }
         else if(command == "list") {
-            print_tasks(list);
+            print_tasks();
         }
         else if(command == "quit") {
             break;
-        }
-        
-            
+        }  
     }
+}
 
-    store_tasks(list);
+int main (){
+    load_tasks();
+    print_tasks();
+
+    commands();
+    store_tasks();
 
     
 
