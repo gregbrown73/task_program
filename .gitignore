@@ -1,0 +1,4 @@
+main
+tasks.txt
+*.o
+.vscode/
